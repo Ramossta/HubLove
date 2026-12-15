@@ -1,0 +1,25 @@
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #ff9fc4;
+  color: #1a0e12;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(142, 219, 255, 0.55), 0 6px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.fab:hover {
+  transform: scale(1.08);
+}
+
+.fab:focus-visible {
+  outline: 2px solid #8edbff;
+  outline-offset: 3px;
+}

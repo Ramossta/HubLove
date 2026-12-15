@@ -1,0 +1,306 @@
+/* Tudo fica escopado em .page (antes eram :root, html e body) */
+.page {
+  --sky-top: #fde7ea;
+  --sky-bot: #f7efe6;
+  --water: #a9cfcf;
+  --pad: #5a9470;
+  --ink: #43243a;
+  --muted: rgba(67, 36, 58, 0.78);
+  --rose: #d93a7b;
+  --glow: #ffc4da;
+  --ring: #2d6a6a;
+  --dash: rgba(67, 36, 58, 0.38);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --sky-top: #0a1024;
+    --sky-bot: #1d2c52;
+    --water: #0c2236;
+    --pad: #1f5a45;
+    --ink: #f6e6ee;
+    --muted: rgba(246, 230, 238, 0.8);
+    --rose: #ff9cc4;
+    --glow: #ff9cc4;
+    --ring: #7fc4d6;
+    --dash: rgba(246, 230, 238, 0.4);
+  }
+}
+
+.page,
+.page * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- céu ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(56px + env(safe-area-inset-top, 0px)) 20px 0;
+  background: linear-gradient(var(--sky-top), var(--sky-bot));
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* dia: brilho de sol suave / noite: lua */
+.sky::before {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -70px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d6 0, rgba(255, 243, 214, 0) 68%);
+}
+
+/* estrelas: só aparecem no tema escuro */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(1.6px 1.6px at 10% 16%, #fff 60%, transparent 62%),
+    radial-gradient(1.2px 1.2px at 24% 8%, #fff 60%, transparent 62%),
+    radial-gradient(1.8px 1.8px at 38% 22%, #f6e6ee 60%, transparent 62%),
+    radial-gradient(1.2px 1.2px at 58% 12%, #fff 60%, transparent 62%),
+    radial-gradient(1.6px 1.6px at 71% 26%, #fff 60%, transparent 62%),
+    radial-gradient(1.2px 1.2px at 88% 14%, #f6e6ee 60%, transparent 62%),
+    radial-gradient(1.4px 1.4px at 16% 34%, #fff 60%, transparent 62%),
+    radial-gradient(1.2px 1.2px at 93% 38%, #fff 60%, transparent 62%);
+  background-repeat: no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sky::before {
+    background: radial-gradient(circle, #f6e6ee 0 20px, rgba(246, 230, 238, 0.22) 21px, rgba(246, 230, 238, 0) 72%);
+  }
+
+  .sky::after {
+    opacity: 1;
+  }
+}
+
+/* pólen / vaga-lumes */
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--b);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffe9a8;
+  opacity: 0;
+  animation: rise var(--t) ease-in-out var(--d) infinite;
+}
+
+.mote:nth-child(even) {
+  background: var(--glow);
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(14px, -190px);
+    opacity: 0;
+  }
+}
+
+/* ---------- título e mensagem ---------- */
+
+.intro {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.title,
+.lede,
+.foot,
+.caminhos:empty::before {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.8rem, 13vw, 4.8rem);
+  line-height: 1.1;
+}
+
+.orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(220px, 60%);
+  margin: 16px auto 0;
+  color: var(--rose);
+  line-height: 1;
+}
+
+.orn::before,
+.orn::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.lede {
+  margin: 16px auto 0;
+  max-width: 30ch;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+  line-height: 1.5;
+}
+
+/* ---------- lagoa (ilustração) ---------- */
+
+.pond {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 640px);
+  height: auto;
+  margin-top: 24px;
+  overflow: visible;
+}
+
+.ripple {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 7s ease-out infinite;
+}
+
+.ripple:nth-child(2) {
+  animation-delay: 2.3s;
+}
+
+.ripple:nth-child(3) {
+  animation-delay: 4.6s;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* ---------- água: onde ficam os caminhos ---------- */
+
+.water {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--water);
+}
+
+/* vitórias-régias de fundo */
+.water::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background:
+    radial-gradient(ellipse 74px 12px at 7% 14%, var(--pad) 97%, transparent 100%),
+    radial-gradient(ellipse 52px 9px at 93% 30%, var(--pad) 97%, transparent 100%),
+    radial-gradient(ellipse 64px 10px at 15% 78%, var(--pad) 97%, transparent 100%),
+    radial-gradient(ellipse 86px 13px at 90% 86%, var(--pad) 97%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+/* Espaço reservado: os componentes dos caminhos entram aqui (children do Hub) */
+.caminhos {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 960px);
+  min-height: 240px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  align-content: start;
+}
+
+/* marcador visual: some sozinho quando houver filhos dentro de .caminhos */
+.caminhos:empty {
+  border: 1.5px dashed var(--dash);
+  border-radius: 18px;
+  place-items: center;
+  align-content: center;
+}
+
+.caminhos:empty::before {
+  content: "Os caminhos ficam aqui";
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.foot {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0;
+  padding-top: 36px;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    animation: none;
+  }
+
+  .motes {
+    display: none;
+  }
+}
