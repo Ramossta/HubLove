@@ -1,6 +1,6 @@
 import {Routes, Route, BrowserRouter} from 'react-router-dom';
 import Inicial from './Pages/Inicial';
-import Cartao from './Pages/cartao';
+import Cartao from './Pages/Cartao';
 import RosaAbrindo from './Pages/RosaAbrindo';
 import Lilies from './Pages/Lilies';
 import Frase from './Pages/Frase';
