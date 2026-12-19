@@ -9,7 +9,7 @@ import BotaoVoltar from './components/BotaoVoltar';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/HubLove">
       <Routes>
         <Route path="/" element={<Inicial />} />
         <Route path="/cartao" element={<Cartao />} />
